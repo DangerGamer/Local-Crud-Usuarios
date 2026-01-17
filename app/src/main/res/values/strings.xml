@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Local Crud Usuarios</string>
+    <string name="guardar">GUARDAR</string>
 </resources>

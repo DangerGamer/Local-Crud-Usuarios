@@ -4,7 +4,7 @@ import com.dm.localcrudusuarios.domain.model.UsuarioModel
 import com.dm.localcrudusuarios.domain.repository.UsuarioRepository
 import kotlinx.coroutines.flow.Flow
 
-class GetUserUseCase(
+class GetUsuarioUseCase(
     private val repository: UsuarioRepository
 ) {
     suspend operator fun invoke() : Flow<List<UsuarioModel>> {

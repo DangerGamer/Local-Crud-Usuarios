@@ -7,7 +7,7 @@ interface UsuarioRepository {
 
     fun getUsuario(): Flow<List<UsuarioModel>>
 
-    fun getUsuarioById(id: Int): UsuarioModel
+    fun getUsuarioById(id: Int): Flow<UsuarioModel>
 
     fun getUsuarioByFilter(filter: String): Flow<List<UsuarioModel>>
 

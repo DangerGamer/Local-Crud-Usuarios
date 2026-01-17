@@ -15,10 +15,16 @@ interface UsuarioDao {
     fun getUsuarios(): Flow<List<UsuarioEntity>>
 
     @Query("SELECT * FROM usuario WHERE usu_id = :usu_id")
-    fun getUsuarioById(usu_id: Int): UsuarioEntity
+    fun getUsuarioById(usu_id: Int): Flow<UsuarioEntity>
 
-    @Query("SELECT * FROM usuario WHERE usu_nombre like '%:filter%' or usu_papellido like '%:filter%' or usu_sapellido like '%:filter%'")
+    @Query("""
+        SELECT * FROM usuario
+        WHERE usu_nombre LIKE '%' || :filter || '%'
+           OR usu_papellido LIKE '%' || :filter || '%'
+           OR usu_sapellido LIKE '%' || :filter || '%'
+    """)
     fun getUsuariosByFilter(filter: String): Flow<List<UsuarioEntity>>
+
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insetUsuario(usuarioEntity: UsuarioEntity)

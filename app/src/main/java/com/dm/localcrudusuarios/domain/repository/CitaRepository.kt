@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 interface CitaRepository {
     fun getCitas(): Flow<List<CitaModel>>
 
-    fun getCitaById(id: Int): CitaModel
+    fun getCitaById(id: Int): Flow<CitaModel?>
 
     suspend fun insertCita(citaModel: CitaModel)
 

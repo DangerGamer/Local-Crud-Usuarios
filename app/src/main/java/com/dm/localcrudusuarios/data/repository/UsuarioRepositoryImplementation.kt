@@ -15,8 +15,8 @@ class UsuarioRepositoryImplementation(
         list -> list.map { it.toDomain()}
     }
 
-    override fun getUsuarioById(id: Int): UsuarioModel {
-        return usuarioDao.getUsuarioById(id).toDomain()
+    override fun getUsuarioById(id: Int): Flow<UsuarioModel> {
+        return usuarioDao.getUsuarioById(id).map { it.toDomain() }
     }
 
     override fun getUsuarioByFilter(filter: String): Flow<List<UsuarioModel>>  = usuarioDao.getUsuariosByFilter(filter).map{

@@ -18,11 +18,19 @@ abstract class AppDataBase : RoomDatabase() {
     abstract fun usuarioDao() : UsuarioDao
     abstract fun citaDao() : CitaDao
 
-    companion object{
-        fun build(context: Context) : AppDataBase = Room.databaseBuilder(
-            context,
-            AppDataBase::class.java,
-            "bd_citas"
-        ).build()
+    companion object {
+        @Volatile
+        private var INSTANCE: AppDataBase? = null
+
+        fun getInstance(context: Context): AppDataBase {
+            return INSTANCE ?: synchronized(this) {
+                INSTANCE ?: Room.databaseBuilder(
+                    context.applicationContext,
+                    AppDataBase::class.java,
+                    "bd_citas"
+                ).build().also { INSTANCE = it }
+            }
+        }
     }
+
 }

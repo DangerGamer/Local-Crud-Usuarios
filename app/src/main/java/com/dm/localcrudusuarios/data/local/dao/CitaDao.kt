@@ -15,7 +15,7 @@ interface CitaDao {
     fun getCitas(): Flow<List<CitaEntity>>
 
     @Query("SELECT * FROM cita WHERE ci_id = :ci_id")
-    fun getCitaById(ci_id: Int): CitaEntity
+    fun getCitaById(ci_id: Int): Flow<CitaEntity?>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun inertCita(citaEntity: CitaEntity)

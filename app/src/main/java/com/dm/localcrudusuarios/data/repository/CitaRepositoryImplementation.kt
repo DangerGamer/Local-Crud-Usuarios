@@ -16,9 +16,7 @@ class CitaRepositoryImplementation(
         list -> list.map { it.toDomain() }
     }
 
-    override fun getCitaById(id: Int): CitaModel {
-        return citaDao.getCitaById(id).toDomain()
-    }
+    override fun getCitaById(id: Int): Flow<CitaModel?> = citaDao.getCitaById(id).map { it?.toDomain() }
 
     override suspend fun insertCita(citaModel: CitaModel) {
         citaDao.inertCita(citaModel.toEntity())
